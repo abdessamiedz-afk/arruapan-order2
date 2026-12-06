@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أروبان للتوزيع بالجملة | Arruapan Wholesale Distribution</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf7f2;
+      color: #1c1917;
+      scroll-behavior: smooth;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: pop 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-stone-900 text-white shadow-lg border-b border-amber-500/20">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center font-black text-white text-xl shadow-md shrink-0">
+          A
+        </div>
+        <div class="truncate">
+          <h1 id="brandTitle" class="font-extrabold text-base sm:text-lg leading-tight truncate">أروبان للتوزيع</h1>
+          <p id="brandSubtitle" class="text-[11px] sm:text-xs text-amber-300 font-semibold truncate">بيع بالجملة بالصندوق فقط</p>
+        </div>
+      </div>
+
+      <!-- Language & Cart -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div class="flex bg-stone-800 p-0.5 rounded-lg border border-stone-700">
+          <button onclick="setLang('ar')" id="btn-ar" class="px-2 py-1 text-xs font-bold rounded-md transition">AR</button>
+          <button onclick="setLang('fr')" id="btn-fr" class="px-2 py-1 text-xs font-bold rounded-md transition">FR</button>
+          <button onclick="setLang('en')" id="btn-en" class="px-2 py-1 text-xs font-bold rounded-md transition">EN</button>
+        </div>
+
+        <button onclick="toggleCart(true)" class="relative bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm shadow transition">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="navCartLabel" class="hidden sm:inline">السلة</span>
+          <span id="cartBadge" class="bg-stone-900 text-amber-400 font-black px-1.5 py-0.5 rounded-full text-xs">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-stone-900 via-stone-800 to-amber-950 text-white py-8 sm:py-12 px-4 border-b border-amber-500/20">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div class="max-w-2xl text-center lg:text-start">
+        <div class="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-400/30 text-amber-300 px-3 py-1 rounded-full text-xs sm:text-sm font-bold mb-3">
+          <span>🚚</span>
+          <span id="heroBadge">الحد الأدنى للتوصيل المجاني: 5 صناديق</span>
+        </div>
+        <h2 id="heroTitle" class="text-2xl sm:text-4xl font-black leading-snug mb-3">
+          توزيع مخبوزات أروبان بالجملة للمحلات والسوبرماركت
+        </h2>
+        <p id="heroDesc" class="text-stone-300 text-sm sm:text-base leading-relaxed mb-5">
+          اطلب جميع منتجات أروبان الطازجة بالصندوق الكامل مباشرة إلى محلك. أسعار جملة تنافسية، تحديد موقعك بدقة عبر خرائط Google، وإرسال فوري عبر واتساب.
+        </p>
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          <a href="#catalog" id="heroCta" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold px-6 py-3 rounded-xl shadow-lg transition text-sm sm:text-base">
+            تصفح الكتالوج (17 منتجاً) ↓
+          </a>
+          <a href="https://wa.me/213770699485" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl shadow transition text-sm sm:text-base flex items-center gap-2">
+            <span>💬</span>
+            <span dir="ltr">+213 770 69 94 85</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Stats Cards -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full max-w-md shrink-0">
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-3.5 text-center">
+          <div class="text-amber-400 font-black text-xl sm:text-2xl">17</div>
+          <div id="statProducts" class="text-xs text-stone-300 font-semibold mt-1">منتج متنوع</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-3.5 text-center">
+          <div class="text-emerald-400 font-black text-xl sm:text-2xl">5+</div>
+          <div id="statFree" class="text-xs text-stone-300 font-semibold mt-1">صناديق توصيل مجاني</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/10 rounded-2xl p-3.5 text-center">
+          <div class="text-amber-400 font-black text-xl sm:text-2xl">100%</div>
+          <div id="statWholesale" class="text-xs text-stone-300 font-semibold mt-1">بيع بالصندوق</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wholesale Notice Banner -->
+  <div class="bg-amber-100 border-b border-amber-200 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-amber-950">
+      <span id="noticeRule">📦 تنبيه: البيع متاح بالصندوق الكامل فقط (Caisse) ولا يوجد بيع بالتجزئة بالقطعة.</span>
+      <span id="noticeDelivery" class="text-emerald-800">✅ توصيل مجاني للطلبات من 5 صناديق فأكثر.</span>
+    </div>
+  </div>
+
+  <!-- Main Catalog -->
+  <main id="catalog" class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-6 flex-1">
+    <!-- Search & Filter Controls -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6">
+      <!-- Category Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabs">
+        <button onclick="setCategory('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition bg-stone-900 text-white">الكل (17)</button>
+        <button onclick="setCategory('toast')" data-cat="toast" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-stone-700 border border-stone-200 hover:bg-amber-50">خبز اللب (Toast)</button>
+        <button onclick="setCategory('burger')" data-cat="burger" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-stone-700 border border-stone-200 hover:bg-amber-50">البرغر (Burger)</button>
+        <button onclick="setCategory('sandwiches')" data-cat="sandwiches" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-stone-700 border border-stone-200 hover:bg-amber-50">البانيني والساندويتش</button>
+        <button onclick="setCategory('pastries')" data-cat="pastries" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-stone-700 border border-stone-200 hover:bg-amber-50">الحلويات (Palmiers)</button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full md:w-72 shrink-0">
+        <input type="text" id="searchInput" oninput="renderProducts()" placeholder="ابحث عن منتج..." class="w-full bg-white border border-stone-300 rounded-xl py-2.5 px-4 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+      <!-- Rendered dynamically -->
+    </div>
+  </main>
+
+  <!-- Floating Mobile Bottom Bar -->
+  <div id="mobileBottomBar" class="fixed bottom-0 inset-x-0 z-30 bg-stone-900 text-white border-t border-amber-500/30 px-4 py-3 shadow-2xl flex items-center justify-between gap-3 md:hidden">
+    <div>
+      <div class="text-xs text-stone-400 font-semibold"><span id="bottomCartCount">0</span> <span id="bottomCartUnit">صندوق</span></div>
+      <div id="bottomCartTotal" class="font-black text-amber-400 text-base">0 دج</div>
+    </div>
+    <button onclick="toggleCart(true)" id="bottomViewCartBtn" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold px-5 py-2.5 rounded-xl text-sm shadow">
+      مراجعة وإرسال الطلب ←
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-400 py-6 px-4 pb-24 md:pb-8 mt-10 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="font-bold text-stone-200" id="footerBrand">توزيع منتجات أروبان (Arruapan) — بيع بالجملة بالصندوق</div>
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/213770699485" target="_blank" rel="noopener" class="text-emerald-400 hover:underline font-bold" dir="ltr">WhatsApp: +213 770 69 94 85</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <div class="fixed inset-y-0 end-0 w-full max-w-md bg-white shadow-2xl flex flex-col z-10">
+      <!-- Drawer Header -->
+      <div class="bg-stone-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="drawerTitle" class="font-extrabold text-lg">سلة الطلبات (بالصندوق)</h3>
+          <p id="drawerSubtitle" class="text-xs text-amber-300">الحد الأدنى للتوصيل المجاني: 5 صناديق</p>
+        </div>
+        <button onclick="toggleCart(false)" class="w-9 h-9 rounded-lg bg-stone-800 hover:bg-stone-700 flex items-center justify-center text-white font-bold">✕</button>
+      </div>
+
+      <!-- Free Delivery Progress Bar -->
+      <div class="bg-amber-50 border-b border-amber-200 px-5 py-3">
+        <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
+          <span id="deliveryProgressText" class="text-amber-900">أضف 5 صناديق للحصول على توصيل مجاني</span>
+          <span id="deliveryProgressCount" class="text-stone-700">0 / 5</span>
+        </div>
+        <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+          <div id="deliveryProgressBar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Body (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Items List -->
+        <div id="cartItemsContainer" class="space-y-3">
+          <!-- Cart items rendered here -->
+        </div>
+
+        <!-- Customer Checkout Form -->
+        <div id="checkoutSection" class="border-t border-stone-200 pt-4 space-y-3 hidden">
+          <h4 id="customerInfoTitle" class="font-extrabold text-stone-900 text-sm">معلومات الزبون والتوصيل</h4>
+
+          <div>
+            <label id="labelShopName" class="block text-xs font-bold text-stone-700 mb-1">اسم المحل / السوبرماركت *</label>
+            <input type="text" id="shopName" placeholder="مثال: سوبيرات الأمل" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+
+          <div>
+            <label id="labelPhone" class="block text-xs font-bold text-stone-700 mb-1">رقم هاتف الزبون *</label>
+            <input type="tel" id="customerPhone" placeholder="05XX XX XX XX" dir="ltr" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+
+          <div>
+            <label id="labelLocation" class="block text-xs font-bold text-stone-700 mb-1">موقع المحل (GPS / العنوان)</label>
+            <div class="flex gap-2">
+              <input type="text" id="customerLocation" placeholder="الحي / البلدية أو رابط الخريطة" class="flex-1 border border-stone-300 rounded-xl px-3.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button type="button" onclick="getGPSLocation()" id="btnGps" class="bg-stone-800 hover:bg-stone-700 text-white px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1">
+                <span>📍</span>
+                <span id="gpsBtnText">موقعي</span>
+              </button>
+            </div>
+            <p id="gpsStatus" class="text-[11px] text-emerald-700 font-semibold mt-1 hidden"></p>
+          </div>
+
+          <div>
+            <label id="labelNotes" class="block text-xs font-bold text-stone-700 mb-1">ملاحظات إضافية (اختياري)</label>
+            <textarea id="orderNotes" rows="2" placeholder="وقت التوصيل المفضل أو أي تفاصيل أخرى..." class="w-full border border-stone-300 rounded-xl px-3.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="border-t border-stone-200 bg-stone-50 p-4 space-y-3">
+        <div class="space-y-1 text-xs sm:text-sm">
+          <div class="flex justify-between text-stone-600 font-bold">
+            <span id="summaryCartonsLabel">إجمالي الصناديق:</span>
+            <span id="summaryCartonsValue">0 صندوق (0 قطعة)</span>
+          </div>
+          <div class="flex justify-between text-stone-600 font-bold">
+            <span id="summaryDeliveryLabel">حالة التوصيل:</span>
+            <span id="summaryDeliveryValue" class="text-amber-700">—</span>
+          </div>
+          <div class="flex justify-between text-stone-950 font-black text-base pt-1 border-t border-stone-200">
+            <span id="summaryTotalLabel">المبلغ الإجمالي:</span>
+            <span id="summaryTotalValue" class="text-amber-600">0 دج</span>
+          </div>
+        </div>
+
+        <button onclick="prepareOrder()" id="btnSubmitOrder" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
+          <span>📲</span>
+          <span id="submitBtnText">إرسال الطلب عبر واتساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt & WhatsApp Modal -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeReceiptModal()" class="fixed inset-0 bg-black/70 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl z-10 space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 id="modalTitle" class="font-black text-lg text-stone-900">ملخص الطلب الجاهز للإرسال</h3>
+        <button onclick="closeReceiptModal()" class="w-8 h-8 rounded-lg bg-stone-100 hover:bg-stone-200 font-bold text-stone-700">✕</button>
+      </div>
+
+      <pre id="receiptPreview" class="bg-stone-100 border border-stone-200 rounded-xl p-3.5 text-xs font-semibold text-stone-800 whitespace-pre-wrap max-h-64 overflow-y-auto leading-relaxed"></pre>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a id="directWaLink" href="#" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 px-4 rounded-xl text-center text-sm shadow flex items-center justify-center gap-1.5">
+          <span>💬</span>
+          <span id="modalOpenWa">فتح في واتساب</span>
+        </a>
+        <button onclick="copyOrderText()" id="btnCopyOrder" class="bg-stone-900 hover:bg-stone-800 text-white font-extrabold py-3 px-4 rounded-xl text-sm shadow flex items-center justify-center gap-1.5">
+          <span>📋</span>
+          <span id="modalCopyBtn">نسخ نص الطلب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "213770699485";
+    const FREE_DELIVERY_MIN = 5;
+
+    const products = [
+      {
+        id: 1,
+        image: "1.jpg",
+        category: "sandwiches",
+        unitPrice: 120,
+        perCaisse: 8,
+        color: "#d97706",
+        ar: { name: "بانيني أروبان (400 غ - 4 قطع)", desc: "خبز بانيني طري جاهز للتحميص، عبوة 4 قطع" },
+        fr: { name: "Arruapan Panini (400g - 4 pcs)", desc: "Pain panini moelleux prêt à toaster, sachet de 4 pièces" },
+        en: { name: "Arruapan Panini (400g - 4 pcs)", desc: "Soft panini bread ready to grill, 4-piece pack" }
+      },
+      {
+        id: 2,
+        image: "2.jpg",
+        category: "burger",
+        unitPrice: 110,
+        perCaisse: 18,
+        color: "#b45309",
+        ar: { name: "ميني برغر أروبان (240 غ - 8 قطع)", desc: "خبز ميني برغر مثالي للمناسبات والمطاعم، 8 قطع في العبوة" },
+        fr: { name: "Arruapan Mini Burger (240g - 8 pcs)", desc: "Mini pains burger moelleux, sachet de 8 pièces" },
+        en: { name: "Arruapan Mini Burger (240g - 8 pcs)", desc: "Soft mini burger buns, 8 pieces per pack" }
+      },
+      {
+        id: 3,
+        image: "3.jpg",
+        category: "burger",
+        unitPrice: 130,
+        perCaisse: 12,
+        color: "#92400e",
+        ar: { name: "خبز برغر أسمر بالسمسم", desc: "خبز برغر محضر بالدقيق الكامل ومغطى بحبوب السمسم" },
+        fr: { name: "Pain Burger Brun au Sésame", desc: "Pain burger complet garni de graines de sésame" },
+        en: { name: "Sesame Brown Burger Buns", desc: "Whole-wheat brown burger buns topped with sesame seeds" }
+      },
+      {
+        id: 4,
+        image: "4.jpg",
+        category: "toast",
+        unitPrice: 125,
+        perCaisse: 15,
+        color: "#ea580c",
+        ar: { name: "خبز اللب الطبيعي — أروبان", desc: "بان دي مي طبيعي طري ومقطّع شرائح متساوية" },
+        fr: { name: "Arruapan Pain de Mie Nature", desc: "Pain de mie nature moelleux tranché" },
+        en: { name: "Arruapan Pain de Mie Nature", desc: "Classic soft sliced white sandwich loaf" }
+      },
+      {
+        id: 5,
+        image: "5.jpg",
+        category: "toast",
+        unitPrice: 175,
+        perCaisse: 15,
+        color: "#44403c",
+        ar: { name: "خبز اللب الأسود بالحبوب — أروبان", desc: "خبز لب أسود غني بالحبوب الكاملة والألياف" },
+        fr: { name: "Arruapan Pain de Mie Noir Céréales", desc: "Pain de mie noir riche en céréales et fibres" },
+        en: { name: "Arruapan Dark Multi-Grain Toast", desc: "Dark sliced bread rich in multi-grains and fiber" }
+      },
+      {
+        id: 6,
+        image: "6.jpg",
+        category: "pastries",
+        unitPrice: 200,
+        perCaisse: 20,
+        color: "#ca8a04",
+        ar: { name: "بالميي أروبان (120 غ)", desc: "بسكويت بالميي مقرمش ومورّق، عبوة 120 غرام" },
+        fr: { name: "Arruapan Palmiers (120g)", desc: "Biscuits palmiers croustillants et feuilletés, 120g" },
+        en: { name: "Arruapan Palmiers (120g)", desc: "Crispy puff pastry palmiers, 120g pack" }
+      },
+      {
+        id: 7,
+        image: "7.jpg",
+        category: "toast",
+        unitPrice: 160,
+        perCaisse: 15,
+        color: "#57534e",
+        ar: { name: "الخبز الأسود الكامل — أروبان", desc: "خبز لب أسود كامل مغذي ومقطّع شرائح" },
+        fr: { name: "Arruapan Pain de Mie Noir Complet", desc: "Pain de mie noir complet riche en fibres" },
+        en: { name: "Arruapan Pain de Mie Noir Complet", desc: "Whole-grain dark sliced bread" }
+      },
+      {
+        id: 8,
+        image: "8.jpg",
+        category: "toast",
+        unitPrice: 130,
+        perCaisse: 15,
+        color: "#dc2626",
+        ar: { name: "خبز اللب الكامل — أروبان (العبوة الحمراء)", desc: "خبز لب بالدقيق الكامل في عبوة حمراء مميزة" },
+        fr: { name: "Arruapan Pain de Mie Complet (Pack Rouge)", desc: "Pain de mie complet tranché, emballage rouge" },
+        en: { name: "Arruapan Pain de Mie Complet (Red Pack)", desc: "Whole wheat sliced loaf in signature red pack" }
+      },
+      {
+        id: 9,
+        image: "9.jpg",
+        category: "sandwiches",
+        unitPrice: 205,
+        perCaisse: 12,
+        color: "#d97706",
+        ar: { name: "خبز السندويش الطبيعي — أروبان", desc: "شرائح خبز كبيرة مخصصة لتحضير السندويشات والتوست" },
+        fr: { name: "Arruapan Pain Sandwich Nature", desc: "Grandes tranches moelleuses idéales pour sandwichs" },
+        en: { name: "Arruapan Pain Sandwich Nature", desc: "Large soft slices ideal for club sandwiches" }
+      },
+      {
+        id: 10,
+        image: "10.jpg",
+        category: "sandwiches",
+        unitPrice: 213,
+        perCaisse: 12,
+        color: "#b45309",
+        ar: { name: "خبز السندويش بالحبوب Big — أروبان (650 غ)", desc: "حجم كبير 650 غرام غني بالحبوب للسندويشات الفاخرة" },
+        fr: { name: "Arruapan Pain Sandwich Céréales Big (650g)", desc: "Format Big 650g aux céréales pour grands sandwichs" },
+        en: { name: "Arruapan Big Cereal Sandwich Bread (650g)", desc: "Big 650g multi-grain loaf for hearty sandwiches" }
+      },
+      {
+        id: 11,
+        image: "11.jpg",
+        category: "burger",
+        unitPrice: 160,
+        perCaisse: 16,
+        color: "#9a3412",
+        ar: { name: "خبز بيغ برغر بالسمسم — أروبان (4 قطع)", desc: "خبز برغر حجم كبير بالسمسم، عبوة 4 قطع" },
+        fr: { name: "Arruapan Big Burger au Sésame (4 pcs)", desc: "Grands pains burger au sésame, sachet de 4 pièces" },
+        en: { name: "Arruapan Big Sesame Burger Buns (4 pcs)", desc: "Large sesame burger buns, 4-piece pack" }
+      },
+      {
+        id: 12,
+        image: "12.jpg",
+        category: "burger",
+        unitPrice: 120,
+        perCaisse: 15,
+        color: "#c2410c",
+        ar: { name: "خبز برغر بالسمسم — أروبان (6 قطع)", desc: "خبز برغر كلاسيكي بالسمسم، عبوة اقتصادية 6 قطع" },
+        fr: { name: "Arruapan Pain Burger au Sésame (6 pcs)", desc: "Pains burger classiques au sésame, sachet de 6 pièces" },
+        en: { name: "Arruapan Sesame Burger Buns (6 pcs)", desc: "Classic sesame burger buns, 6-piece pack" }
+      },
+      {
+        id: 13,
+        image: "13.jpg",
+        category: "burger",
+        unitPrice: 130,
+        perCaisse: 15,
+        color: "#292524",
+        ar: { name: "خبز برغر أسود كامل بالسمسم (6 قطع) — أروبان", desc: "خبز برغر أسود كامل بالسمسم، عبوة 6 قطع" },
+        fr: { name: "Pain Burger Noir Complet Sésame (6U) - Arruapan", desc: "Pains burger noirs complets au sésame, sachet de 6" },
+        en: { name: "Arruapan Dark Whole Burger Buns (6 pcs)", desc: "Dark whole-grain sesame burger buns, 6-piece pack" }
+      },
+      {
+        id: 14,
+        image: "14.jpg",
+        category: "toast",
+        unitPrice: 150,
+        perCaisse: 15,
+        color: "#15803d",
+        ar: { name: "خبز اللب بالحبوب — أروبان (عبوة خضراء)", desc: "خبز لب غني بالحبوب المتنوعة في عبوة خضراء" },
+        fr: { name: "Arruapan Pain de Mie Céréales (Pack Vert)", desc: "Pain de mie aux céréales variées, emballage vert" },
+        en: { name: "Arruapan Pain de Mie Céréales (Green Pack)", desc: "Multi-cereal sliced bread in green packaging" }
+      },
+      {
+        id: 15,
+        image: "15.jpg",
+        category: "toast",
+        unitPrice: 145,
+        perCaisse: 15,
+        color: "#0284c7",
+        ar: { name: "خبز اللب الطبيعي بدون سكر مضاف — أروبان", desc: "تركيبة صحية بدون سكر مضاف، طري ومقطّع" },
+        fr: { name: "Pain de Mie Nature Sans Sucres Ajoutés", desc: "Recette équilibrée sans sucres ajoutés, tranché" },
+        en: { name: "Arruapan Pain de Mie Nature No Added Sugar", desc: "Healthy no-added-sugar white sliced loaf" }
+      },
+      {
+        id: 16,
+        image: "16.jpg",
+        category: "toast",
+        unitPrice: 155,
+        perCaisse: 15,
+        color: "#b91c1c",
+        ar: { name: "خبز اللب الكامل بدون سكر مضاف — أروبان", desc: "خبز لب بالدقيق الكامل بدون سكر مضاف" },
+        fr: { name: "Pain de Mie Complet Sans Sucres Ajoutés", desc: "Pain de mie complet sans sucres ajoutés" },
+        en: { name: "Arruapan Whole Wheat Toast No Added Sugar", desc: "Whole wheat sliced bread with no added sugar" }
+      },
+      {
+        id: 17,
+        image: "17.jpg",
+        category: "toast",
+        unitPrice: 165,
+        perCaisse: 15,
+        color: "#3f3f46",
+        ar: { name: "الخبز الأسود الكامل بدون سكر مضاف — أروبان", desc: "خبز لب أسود كامل غني بالألياف وبدون سكر مضاف" },
+        fr: { name: "Pain de Mie Noir Complet Sans Sucres Ajoutés", desc: "Pain de mie noir complet sans sucres ajoutés" },
+        en: { name: "Arruapan Dark Whole Toast No Added Sugar", desc: "Dark whole-grain sliced loaf with no added sugar" }
+      }
+    ];
+
+    const i18n = {
+      ar: {
+        dir: "rtl",
+        brandTitle: "أروبان للتوزيع",
+        brandSubtitle: "بيع بالجملة بالصندوق فقط",
+        navCartLabel: "السلة",
+        heroBadge: "الحد الأدنى للتوصيل المجاني: 5 صناديق",
+        heroTitle: "توزيع مخبوزات أروبان بالجملة للمحلات والسوبرماركت",
+        heroDesc: "اطلب جميع منتجات أروبان الطازجة بالصندوق الكامل مباشرة إلى محلك. أسعار جملة تنافسية، تحديد موقعك بدقة عبر خرائط Google، وإرسال فوري عبر واتساب.",
+        heroCta: "تصفح الكتالوج (17 منتجاً) ↓",
+        statProducts: "منتج متنوع",
+        statFree: "صناديق توصيل مجاني",
+        statWholesale: "بيع بالصندوق",
+        noticeRule: "📦 تنبيه: البيع متاح بالصندوق الكامل فقط (Caisse) ولا يوجد بيع بالتجزئة بالقطعة.",
+        noticeDelivery: "✅ توصيل مجاني للطلبات من 5 صناديق فأكثر.",
+        searchPlaceholder: "ابحث عن منتج...",
+        cats: {
+          all: "الكل (17)",
+          toast: "خبز اللب (Toast)",
+          burger: "البرغر (Burger)",
+          sandwiches: "البانيني والساندويتش",
+          pastries: "الحلويات (Palmiers)"
+        },
+        currency: "دج",
+        perUnit: "للقطعة",
+        perCaisseLabel: "سعر الصندوق",
+        piecesInCaisse: "قطعة / صندوق",
+        caisseUnit: "صندوق",
+        caissesUnit: "صناديق",
+        pieceUnit: "قطعة",
+        addCaisse: "+ أضف صندوق",
+        bottomViewCartBtn: "مراجعة وإرسال الطلب ←",
+        footerBrand: "توزيع منتجات أروبان (Arruapan) — بيع بالجملة بالصندوق",
+        drawerTitle: "سلة الطلبات (بالصندوق)",
+        drawerSubtitle: "الحد الأدنى للتوصيل المجاني: 5 صناديق",
+        emptyCart: "سلتك فارغة حالياً. اختر الصناديق من الكتالوج للبدء.",
+        freeReached: "✅ مؤهل للتوصيل المجاني!",
+        freeRemaining: (n) => `أضف ${n} ${n === 1 ? "صندوق" : "صناديق"} للحصول على توصيل مجاني`,
+        customerInfoTitle: "معلومات الزبون والتوصيل",
+        labelShopName: "اسم المحل / السوبرماركت *",
+        shopPlaceholder: "مثال: سوبيرات الأمل",
+        labelPhone: "رقم هاتف الزبون *",
+        labelLocation: "موقع المحل (GPS / العنوان)",
+        locationPlaceholder: "الحي / البلدية أو رابط الخريطة",
+        gpsBtnText: "موقعي",
+        gpsLoading: "جاري تحديد الموقع...",
+        gpsSuccess: "تم التقاط إحداثيات خرائط Google بنجاح",
+        gpsError: "تعذر تحديد الموقع تلقائياً، يرجى كتابة العنوان يدوياً.",
+        labelNotes: "ملاحظات إضافية (اختياري)",
+        notesPlaceholder: "وقت التوصيل المفضل أو أي تفاصيل أخرى...",
+        summaryCartonsLabel: "إجمالي الصناديق:",
+        summaryDeliveryLabel: "حالة التوصيل:",
+        deliveryFreeText: "توصيل مجاني (5+ صناديق)",
+        deliveryPaidText: "أقل من 5 صناديق (تُؤكد تكلفة التوصيل)",
+        summaryTotalLabel: "المبلغ الإجمالي:",
+        submitBtnText: "إرسال الطلب عبر واتساب",
+        alertEmpty: "يرجى إضافة صندوق واحد على الأقل إلى السلة.",
+        alertMissing: "يرجى إدخال اسم المحل ورقم الهاتف.",
+        modalTitle: "ملخص الطلب الجاهز للإرسال",
+        modalOpenWa: "فتح في واتساب",
+        modalCopyBtn: "نسخ نص الطلب",
+        copiedToast: "تم نسخ نص الطلب بنجاح!"
+      },
+      fr: {
+        dir: "ltr",
+        brandTitle: "Arruapan Distribution",
+        brandSubtitle: "Vente en gros par caisse uniquement",
+        navCartLabel: "Panier",
+        heroBadge: "Livraison gratuite à partir de 5 caisses",
+        heroTitle: "Distribution en gros Arruapan pour supérettes et magasins",
+        heroDesc: "Commandez toute la gamme Arruapan par caisse complète directement pour votre point de vente. Tarifs de gros, géolocalisation Google Maps et envoi rapide via WhatsApp.",
+        heroCta: "Voir le catalogue (17 produits) ↓",
+        statProducts: "Produits",
+        statFree: "Caisses = Livraison gratuite",
+        statWholesale: "Par caisse",
+        noticeRule: "📦 Note : Vente strictement par caisse complète (pas de vente à l'unité).",
+        noticeDelivery: "✅ Livraison gratuite dès 5 caisses commandées.",
+        searchPlaceholder: "Rechercher un produit...",
+        cats: {
+          all: "Tout (17)",
+          toast: "Pain de Mie",
+          burger: "Burger",
+          sandwiches: "Panini & Sandwich",
+          pastries: "Pâtisseries (Palmiers)"
+        },
+        currency: "DA",
+        perUnit: "/ unité",
+        perCaisseLabel: "Prix Caisse",
+        piecesInCaisse: "pcs / caisse",
+        caisseUnit: "caisse",
+        caissesUnit: "caisses",
+        pieceUnit: "pièces",
+        addCaisse: "+ Ajouter 1 caisse",
+        bottomViewCartBtn: "Voir et commander →",
+        footerBrand: "Distribution Arruapan — Vente en gros par caisse",
+        drawerTitle: "Panier de commande (Caisses)",
+        drawerSubtitle: "Minimum livraison gratuite : 5 caisses",
+        emptyCart: "Votre panier est vide. Ajoutez des caisses depuis le catalogue.",
+        freeReached: "✅ Éligible à la livraison gratuite !",
+        freeRemaining: (n) => `Ajoutez ${n} caisse${n > 1 ? "s" : ""} pour la livraison gratuite`,
+        customerInfoTitle: "Informations client & livraison",
+        labelShopName: "Nom du magasin / Supérette *",
+        shopPlaceholder: "Ex: Supérette El Amal",
+        labelPhone: "Téléphone du client *",
+        labelLocation: "Localisation (GPS / Adresse)",
+        locationPlaceholder: "Quartier / Commune ou lien Maps",
+        gpsBtnText: "Ma position",
+        gpsLoading: "Localisation en cours...",
+        gpsSuccess: "Position Google Maps capturée avec succès",
+        gpsError: "Impossible d'obtenir le GPS, saisissez l'adresse manuellement.",
+        labelNotes: "Notes supplémentaires (optionnel)",
+        notesPlaceholder: "Horaire souhaité ou remarques...",
+        summaryCartonsLabel: "Total caisses :",
+        summaryDeliveryLabel: "Livraison :",
+        deliveryFreeText: "Gratuite (5+ caisses)",
+        deliveryPaidText: "Moins de 5 caisses (frais à confirmer)",
+        summaryTotalLabel: "Total général :",
+        submitBtnText: "Envoyer sur WhatsApp",
+        alertEmpty: "Veuillez ajouter au moins 1 caisse au panier.",
+        alertMissing: "Veuillez renseigner le nom du magasin et le téléphone.",
+        modalTitle: "Récapitulatif de commande prêt",
+        modalOpenWa: "Ouvrir WhatsApp",
+        modalCopyBtn: "Copier la commande",
+        copiedToast: "Commande copiée dans le presse-papiers !"
+      },
+      en: {
+        dir: "ltr",
+        brandTitle: "Arruapan Wholesale",
+        brandSubtitle: "Strict Carton / Caisse Wholesale Only",
+        navCartLabel: "Cart",
+        heroBadge: "Minimum for Free Delivery: 5 Cartons",
+        heroTitle: "Arruapan Wholesale Bakery Distribution for Shops & Supermarkets",
+        heroDesc: "Order fresh Arruapan bakery products by full carton directly for your store. Wholesale pricing, Google Maps location pin, and instant WhatsApp dispatch.",
+        heroCta: "Browse Catalog (17 Products) ↓",
+        statProducts: "Products",
+        statFree: "Cartons Free Delivery",
+        statWholesale: "Carton Only",
+        noticeRule: "📦 Notice: Sold strictly by full carton (caisse). No single-piece retail.",
+        noticeDelivery: "✅ Free delivery on orders of 5 cartons or more.",
+        searchPlaceholder: "Search products...",
+        cats: {
+          all: "All (17)",
+          toast: "Pain de Mie (Toast)",
+          burger: "Burger Buns",
+          sandwiches: "Panini & Sandwich",
+          pastries: "Pastries (Palmiers)"
+        },
+        currency: "DA",
+        perUnit: "/ unit",
+        perCaisseLabel: "Carton Price",
+        piecesInCaisse: "pcs / carton",
+        caisseUnit: "carton",
+        caissesUnit: "cartons",
+        pieceUnit: "pcs",
+        addCaisse: "+ Add 1 Carton",
+        bottomViewCartBtn: "Review & Order →",
+        footerBrand: "Arruapan Bakery Distribution — Wholesale by Carton",
+        drawerTitle: "Order Cart (By Carton)",
+        drawerSubtitle: "Minimum for free delivery: 5 cartons",
+        emptyCart: "Your cart is empty. Add cartons from the catalog to begin.",
+        freeReached: "✅ Qualified for FREE Delivery!",
+        freeRemaining: (n) => `Add ${n} more carton${n > 1 ? "s" : ""} for free delivery`,
+        customerInfoTitle: "Customer & Delivery Details",
+        labelShopName: "Shop / Supermarket Name *",
+        shopPlaceholder: "e.g., Al Amal Supermarket",
+        labelPhone: "Customer Phone *",
+        labelLocation: "Store Location (GPS / Address)",
+        locationPlaceholder: "District / City or Google Maps link",
+        gpsBtnText: "My GPS",
+        gpsLoading: "Getting GPS location...",
+        gpsSuccess: "Google Maps location captured",
+        gpsError: "Could not get GPS automatically. Please enter address manually.",
+        labelNotes: "Additional Notes (Optional)",
+        notesPlaceholder: "Preferred delivery time or extra notes...",
+        summaryCartonsLabel: "Total Cartons:",
+        summaryDeliveryLabel: "Delivery Status:",
+        deliveryFreeText: "Free Delivery (5+ cartons)",
+        deliveryPaidText: "Under 5 cartons (delivery fee confirmed on call)",
+        summaryTotalLabel: "Grand Total:",
+        submitBtnText: "Send Order via WhatsApp",
+        alertEmpty: "Please add at least 1 carton to your cart.",
+        alertMissing: "Please enter the shop name and phone number.",
+        modalTitle: "Order Summary Ready",
+        modalOpenWa: "Open in WhatsApp",
+        modalCopyBtn: "Copy Order Text",
+        copiedToast: "Order text copied!"
+      }
+    };
+
+    let currentLang = "ar";
+    let currentCategory = "all";
+    let cart = {}; // { productId: cartonQty }
+    let latestOrderText = "";
+
+    function formatNumber(num) {
+      return num.toLocaleString("en-US");
+    }
+
+    function createFallbackSvg(product, titleText) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${product.color}"/>
+            <stop offset="100%" stop-color="#1c1917"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <circle cx="200" cy="115" r="54" fill="rgba(255,255,255,0.12)"/>
+        <text x="200" y="123" font-family="sans-serif" font-size="22" font-weight="bold" fill="#fbbf24" text-anchor="middle">ARRUAPAN</text>
+        <text x="200" y="195" font-family="sans-serif" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">${titleText.slice(0, 32)}</text>
+        <text x="200" y="225" font-family="sans-serif" font-size="14" fill="#fde68a" text-anchor="middle">${product.perCaisse} pcs / caisse • ${product.unitPrice} DA</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      ["ar", "fr", "en"].forEach(l => {
+        const btn = document.getElementById("btn-" + l);
+        if (l === lang) {
+          btn.className = "px-2 py-1 text-xs font-extrabold rounded-md transition bg-amber-500 text-stone-950";
+        } else {
+          btn.className = "px-2 py-1 text-xs font-bold rounded-md transition text-stone-300 hover:text-white";
+        }
+      });
+
+      document.getElementById("brandTitle").textContent = t.brandTitle;
+      document.getElementById("brandSubtitle").textContent = t.brandSubtitle;
+      document.getElementById("navCartLabel").textContent = t.navCartLabel;
+      document.getElementById("heroBadge").textContent = t.heroBadge;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("heroCta").textContent = t.heroCta;
+      document.getElementById("statProducts").textContent = t.statProducts;
+      document.getElementById("statFree").textContent = t.statFree;
+      document.getElementById("statWholesale").textContent = t.statWholesale;
+      document.getElementById("noticeRule").textContent = t.noticeRule;
+      document.getElementById("noticeDelivery").textContent = t.noticeDelivery;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("bottomViewCartBtn").textContent = t.bottomViewCartBtn;
+      document.getElementById("footerBrand").textContent = t.footerBrand;
+      document.getElementById("drawerTitle").textContent = t.drawerTitle;
+      document.getElementById("drawerSubtitle").textContent = t.drawerSubtitle;
+      document.getElementById("customerInfoTitle").textContent = t.customerInfoTitle;
+      document.getElementById("labelShopName").textContent = t.labelShopName;
+      document.getElementById("shopName").placeholder = t.shopPlaceholder;
+      document.getElementById("labelPhone").textContent = t.labelPhone;
+      document.getElementById("labelLocation").textContent = t.labelLocation;
+      document.getElementById("customerLocation").placeholder = t.locationPlaceholder;
+      document.getElementById("gpsBtnText").textContent = t.gpsBtnText;
+      document.getElementById("labelNotes").textContent = t.labelNotes;
+      document.getElementById("orderNotes").placeholder = t.notesPlaceholder;
+      document.getElementById("summaryCartonsLabel").textContent = t.summaryCartonsLabel;
+      document.getElementById("summaryDeliveryLabel").textContent = t.summaryDeliveryLabel;
+      document.getElementById("summaryTotalLabel").textContent = t.summaryTotalLabel;
+      document.getElementById("submitBtnText").textContent = t.submitBtnText;
+      document.getElementById("modalTitle").textContent = t.modalTitle;
+      document.getElementById("modalOpenWa").textContent = t.modalOpenWa;
+      document.getElementById("modalCopyBtn").textContent = t.modalCopyBtn;
+
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const cat = btn.getAttribute("data-cat");
+        btn.textContent = t.cats[cat];
+      });
+
+      renderProducts();
+      updateCartUI();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        if (btn.getAttribute("data-cat") === cat) {
+          btn.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition bg-stone-900 text-white shadow";
+        } else {
+          btn.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-stone-700 border border-stone-200 hover:bg-amber-50";
+        }
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const t = i18n[currentLang];
+
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "all" || p.category === currentCategory;
+        const matchSearch = !query ||
+          p.ar.name.toLowerCase().includes(query) ||
+          p.fr.name.toLowerCase().includes(query) ||
+          p.en.name.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const info = p[currentLang];
+        const cartonPrice = p.unitPrice * p.perCaisse;
+        const qty = cart[p.id] || 0;
+        const fallback = createFallbackSvg(p, info.name);
+
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-md transition overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/3] bg-stone-100 overflow-hidden">
+              <img src="${p.image}" alt="${info.name}" onerror="this.onerror=null;this.src='${fallback}';" class="w-full h-full object-cover" />
+              <div class="absolute top-2.5 start-2.5 bg-stone-900/90 text-amber-300 text-xs font-extrabold px-2.5 py-1 rounded-lg backdrop-blur-xs">
+                ${p.perCaisse} ${t.piecesInCaisse}
+              </div>
+              <div class="absolute bottom-2.5 end-2.5 bg-white/95 text-stone-900 text-xs font-black px-2.5 py-1 rounded-lg shadow">
+                ${formatNumber(p.unitPrice)} ${t.currency} ${t.perUnit}
+              </div>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-extrabold text-stone-900 text-sm sm:text-base leading-snug mb-1">${info.name}</h3>
+                <p class="text-xs text-stone-500 leading-relaxed">${info.desc}</p>
+              </div>
+
+              <div class="pt-3 border-t border-stone-100 space-y-2.5">
+                <div class="flex items-center justify-between bg-amber-50/80 border border-amber-200/70 rounded-xl px-3 py-2">
+                  <span class="text-xs font-bold text-stone-600">${t.perCaisseLabel}:</span>
+                  <span class="font-black text-amber-700 text-sm sm:text-base">${formatNumber(cartonPrice)} ${t.currency}</span>
+                </div>
+
+                ${qty === 0 ? `
+                  <button onclick="updateCart(${p.id}, 1)" class="w-full bg-stone-900 hover:bg-amber-500 hover:text-stone-950 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition shadow-xs">
+                    ${t.addCaisse}
+                  </button>
+                ` : `
+                  <div class="flex items-center justify-between bg-stone-900 text-white rounded-xl p-1">
+                    <button onclick="updateCart(${p.id}, -1)" class="w-9 h-9 rounded-lg bg-stone-800 hover:bg-red-600 font-black text-lg transition flex items-center justify-center">−</button>
+                    <div class="text-center">
+                      <span class="font-black text-amber-400 text-sm">${qty}</span>
+                      <span class="text-xs font-bold text-stone-300 ms-1">${qty === 1 ? t.caisseUnit : t.caissesUnit}</span>
+                    </div>
+                    <button onclick="updateCart(${p.id}, 1)" class="w-9 h-9 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-lg transition flex items-center justify-center">+</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateCart(productId, delta) {
+      const current = cart[productId] || 0;
+      const next = current + delta;
+      if (next <= 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = next;
+      }
+      const badge = document.getElementById("cartBadge");
+      badge.classList.remove("animate-pop");
+      void badge.offsetWidth;
+      badge.classList.add("animate-pop");
+
+      renderProducts();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const t = i18n[currentLang];
+      let totalCartons = 0;
+      let totalPieces = 0;
+      let totalAmount = 0;
+
+      const entries = Object.entries(cart).map(([idStr, qty]) => {
+        const product = products.find(p => p.id === Number(idStr));
+        const pieces = qty * product.perCaisse;
+        const subtotal = pieces * product.unitPrice;
+        totalCartons += qty;
+        totalPieces += pieces;
+        totalAmount += subtotal;
+        return { product, qty, pieces, subtotal };
+      });
+
+      document.getElementById("cartBadge").textContent = totalCartons;
+      document.getElementById("bottomCartCount").textContent = totalCartons;
+      document.getElementById("bottomCartUnit").textContent = totalCartons === 1 ? t.caisseUnit : t.caissesUnit;
+      document.getElementById("bottomCartTotal").textContent = `${formatNumber(totalAmount)} ${t.currency}`;
+
+      // Progress bar
+      const pct = Math.min(100, (totalCartons / FREE_DELIVERY_MIN) * 100);
+      const bar = document.getElementById("deliveryProgressBar");
+      const progressText = document.getElementById("deliveryProgressText");
+      document.getElementById("deliveryProgressCount").textContent = `${totalCartons} / ${FREE_DELIVERY_MIN}`;
+      bar.style.width = `${pct}%`;
+
+      if (totalCartons >= FREE_DELIVERY_MIN) {
+        bar.className = "h-full bg-emerald-500 transition-all duration-300";
+        progressText.className = "text-emerald-700 font-black";
+        progressText.textContent = t.freeReached;
+      } else {
+        bar.className = "h-full bg-amber-500 transition-all duration-300";
+        progressText.className = "text-amber-900 font-extrabold";
+        progressText.textContent = t.freeRemaining(FREE_DELIVERY_MIN - totalCartons);
+      }
+
+      // Cart items list
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutSection = document.getElementById("checkoutSection");
+
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-stone-500 text-sm font-semibold bg-stone-50 rounded-2xl border border-dashed border-stone-300 p-4">${t.emptyCart}</div>`;
+        checkoutSection.classList.add("hidden");
+      } else {
+        checkoutSection.classList.remove("hidden");
+        container.innerHTML = entries.map(({ product, qty, pieces, subtotal }) => {
+          const info = product[currentLang];
+          return `
+            <div class="bg-stone-50 border border-stone-200 rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="font-extrabold text-stone-900 text-xs sm:text-sm truncate">${info.name}</div>
+                <div class="text-[11px] text-stone-500 font-semibold mt-0.5">
+                  ${qty} ${qty === 1 ? t.caisseUnit : t.caissesUnit} (${pieces} ${t.pieceUnit}) × ${product.unitPrice} ${t.currency}
+                </div>
+                <div class="font-black text-amber-700 text-xs sm:text-sm mt-1">${formatNumber(subtotal)} ${t.currency}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="updateCart(${product.id}, -1)" class="w-7 h-7 rounded-lg bg-stone-200 hover:bg-red-100 hover:text-red-700 font-black text-sm">−</button>
+                <span class="w-6 text-center font-black text-xs">${qty}</span>
+                <button onclick="updateCart(${product.id}, 1)" class="w-7 h-7 rounded-lg bg-stone-900 text-white font-black text-sm">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("summaryCartonsValue").textContent = `${totalCartons} ${totalCartons === 1 ? t.caisseUnit : t.caissesUnit} (${totalPieces} ${t.pieceUnit})`;
+      const deliveryEl = document.getElementById("summaryDeliveryValue");
+      if (totalCartons === 0) {
+        deliveryEl.textContent = "—";
+        deliveryEl.className = "text-stone-500";
+      } else if (totalCartons >= FREE_DELIVERY_MIN) {
+        deliveryEl.textContent = t.deliveryFreeText;
+        deliveryEl.className = "text-emerald-700 font-extrabold";
+      } else {
+        deliveryEl.textContent = t.deliveryPaidText;
+        deliveryEl.className = "text-amber-700 font-bold";
+      }
+      document.getElementById("summaryTotalValue").textContent = `${formatNumber(totalAmount)} ${t.currency}`;
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        drawer.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    function getGPSLocation() {
+      const t = i18n[currentLang];
+      const statusEl = document.getElementById("gpsStatus");
+      const inputEl = document.getElementById("customerLocation");
+
+      if (!navigator.geolocation) {
+        statusEl.textContent = t.gpsError;
+        statusEl.className = "text-[11px] text-red-600 font-semibold mt-1";
+        statusEl.classList.remove("hidden");
+        return;
+      }
+
+      statusEl.textContent = t.gpsLoading;
+      statusEl.className = "text-[11px] text-amber-700 font-semibold mt-1";
+      statusEl.classList.remove("hidden");
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          inputEl.value = `https://maps.google.com/?q=${lat},${lng}`;
+          statusEl.textContent = t.gpsSuccess;
+          statusEl.className = "text-[11px] text-emerald-700 font-semibold mt-1";
+        },
+        () => {
+          statusEl.textContent = t.gpsError;
+          statusEl.className = "text-[11px] text-red-600 font-semibold mt-1";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function prepareOrder() {
+      const t = i18n[currentLang];
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        alert(t.alertEmpty);
+        return;
+      }
+
+      const shopName = document.getElementById("shopName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      if (!shopName || !phone) {
+        alert(t.alertMissing);
+        return;
+      }
+
+      const location = document.getElementById("customerLocation").value.trim();
+      const notes = document.getElementById("orderNotes").value.trim();
+
+      let totalCartons = 0;
+      let totalPieces = 0;
+      let totalAmount = 0;
+
+      const lines = entries.map(([idStr, qty], idx) => {
+        const p = products.find(item => item.id === Number(idStr));
+        const pieces = qty * p.perCaisse;
+        const subtotal = pieces * p.unitPrice;
+        totalCartons += qty;
+        totalPieces += pieces;
+        totalAmount += subtotal;
+        return `${idx + 1}. ${p[currentLang].name}
+   • ${qty} ${qty === 1 ? t.caisseUnit : t.caissesUnit} (${pieces} ${t.pieceUnit}) = ${formatNumber(subtotal)} ${t.currency}`;
+      });
+
+      const deliveryStatus = totalCartons >= FREE_DELIVERY_MIN ? t.deliveryFreeText : t.deliveryPaidText;
+
+      latestOrderText = [
+        `📦 *طلب جملة جديد — أروبان (Arruapan)*`,
+        `🏪 *المحل:* ${shopName}`,
+        `📞 *الهاتف:* ${phone}`,
+        location ? `📍 *الموقع:* ${location}` : null,
+        `-------------------------`,
+        ...lines,
+        `-------------------------`,
+        `🔢 *إجمالي الصناديق:* ${totalCartons} (${totalPieces} ${t.pieceUnit})`,
+        `🚚 *التوصيل:* ${deliveryStatus}`,
+        `💰 *المبلغ الإجمالي:* ${formatNumber(totalAmount)} ${t.currency}`,
+        notes ? `📝 *ملاحظات:* ${notes}` : null
+      ].filter(Boolean).join("
+");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(latestOrderText)}`;
+      document.getElementById("receiptPreview").textContent = latestOrderText;
+      document.getElementById("directWaLink").href = waUrl;
+      document.getElementById("receiptModal").classList.remove("hidden");
+    }
+
+    function closeReceiptModal() {
+      document.getElementById("receiptModal").classList.add("hidden");
+    }
+
+    function copyOrderText() {
+      const t = i18n[currentLang];
+      navigator.clipboard.writeText(latestOrderText).then(() => {
+        alert(t.copiedToast);
+      });
+    }
+
+    // Initialize default Arabic UI
+    setLang("ar");
+  </script>
+</body>
+</html>
